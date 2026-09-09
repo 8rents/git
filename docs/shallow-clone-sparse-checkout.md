@@ -1,58 +1,70 @@
-# <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1.2em 1em" width="1.5rem" height="1.5rem"><path fill="#eee" opacity=".8" d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.748 1.748 0 0 1 6.69 2Z"/></svg> Icons
+# Shallow Clones & Sparse Chdckouts
+
+> *Sometimes you don't need all of the files or the entire repositories history, like if you aren't planning on contributing to the repo, only using it as a tool or plugin. Here are some methods to only download the latest commit and also to only download specific files*
 
 ---
 
-## Contents 
+## Overview
 
-- Icons / Logos
-- Fonts
-- Walllpapers
+### Shallow Clone 
 
----
+A shallow `clone` is set with the `--depth x` option. Where `x` is the number of history commits to history to clone.  Not cloning repos entire history saves space. If you are downloading a tool that you are not planning on contributing back go, set the `--depth` flag on clone to save some space
 
-> ##  Notice
->
-> _A lot of these design repos are huge!_
->
-> **When Cloning a Repo:**
->
-> - Do a `shallow clone` of 1 commit and
-> - `sparse checkout` of only the folders I want
->
-> __Probably better to just clone the whole thing, trash the rest & rename the folder... Fuck upstream updates... srsly if i really need the update ill just clone it again!__
+```
+git clone --depth <number-of-commits> <repo-url>
+```
 
----
+### Sparse Checkout
 
-## Git cloning both shallow and sparsely
+A sparse checkout on the other hand is used if you only need certain files from the repo. This is done in 2 parts. 
 
-- **Shallow clones** use `--depth <n>` to specify how much commit history should be cloned
-- **Sparse clones** use `--sparse --filter=blob:none` during clone to clone the repo structure but no data
-- `sparse-checkout` After a sparse clone, checks out only the data (directories) you want.
+#### During Clone
 
----
+The first is on clone, add `--sparse --filter=blob:none` to the clone. This tells git that it will be a sparse repo and not to download (filter) any contents (blobs) of the repo deeper than root level. 
 
-> _Fill in the user and repo below_
->
-> ```bash
-> git clone --depth 1 --filter=blob:none --sparse <repo>
->
-> cd  <repo>
->
-> git sparse-checkout set <path/to/dirs/you/want>
-> ```
-> ---
-> Shorthand (uses 2 variables)
-> ```
-> r=<repo>
-> p=<payload>
-> g clsd $r && cd $r && g sco $p 
-> ```
+```
+git clone --sparse --filter=blob:none
+```
+
+#### Checkout the files you want (After Clone) 
+
+The second part is you tell git which files you actually want. This can be as simple as giving it a path to a folder or as complex as regexing files across folders. 
+
+First `cd` into the repo. Then provide a path by
+
+```
+cd <repo you just cloned>
+git sparse-checkout set <path/to/dirs/you/want>
+```
+
+## Using both shallow clone & sparse checkout
+
+```bash
+git clone --depth 1 --filter=blob:none --sparse <repo>
+
+cd  <repo>
+
+git sparse-checkout set <path/to/dirs/you/want>
+```
 
 ---
 
-## Design Repos
+### Shorthand (uses 2 variables)
 
-_Time to do some sparse checking out!_
+Set the `r` and then`p` variables before running. 
+
+```
+r=<repo>
+p=<files-Path-you-want>
+g clsd $r && cd $r && g sco $p 
+```
+
+
+---
+
+## Examples
+
+The following examples show you how to get only the icon files cloned out of huge git repos. 
 
 ### Icons
 
