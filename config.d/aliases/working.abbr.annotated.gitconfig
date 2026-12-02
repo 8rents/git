@@ -1,0 +1,232 @@
+Git Config Fully Annotated
+# =================================
+
+# init
+# ----
+# Create a new repository
+
+i = init
+
+# init options
+# ~~~~~~~~~~~~
+
+# --bare                  
+# create a bare repository. Bare repositories are used as hubs that can be pushed to.
+
+# --initial-branch -b
+# override the name of the initial branch. Initial bramch
+
+# --object-format
+# -- specify hash algorithm to use
+
+# --quiet -q
+# do not print any results to stdout
+
+# --ref-format
+# specify reference format to use
+
+# --separate-git-dir
+# create git dir elsewhere and link it using the gitd
+
+# --shared
+# share repository amongst several users
+
+# --template              
+# directory to use as a template for the object data
+
+
+# Status
+# -------
+s = status
+
+
+# Log
+# ---
+
+
+# Cloning
+# -------
+cl
+cld
+cls
+clds
+clsd
+
+# Pull, push, clone
+# -----------------
+pl = pull
+ps = push
+
+# Fetch
+
+--all                                    -- fetch all remotes
+--append                      -a         -- append ref names and object names of fetched refs to "$GIT_DIR/FETCH_HEAD"
+--atomic                                 -- use atomic transaction to update references
+--auto-maintenance            --auto-gc  -- run 'maintenance --auto' after fetching
+--deepen                                 -- deepen history of shallow clone
+--depth                                  -- deepen the history of a shallow repository by the given number of commits
+--dry-run                                -- show what would be done, without making any changes
+--filter                                 -- object filtering
+--force                       -f         -- force overwrite of local reference
+--ipv4                        -4         -- use IPv4 addresses only
+--ipv6                        -6         -- use IPv6 addresses only
+--jobs                        -j         -- specify number of submodules fetched in parallel
+--keep                        -k         -- keep downloaded pack
+--multiple                    -m         -- fetch from multiple remotes
+--negotiate-only                         -- don't fetch a packfile; instead, print ancestors of negotiation tips
+--negotiation-include                    -- report given commit as "have" in negotiation
+--negotiation-restrict                   -- only report refs reachable from specified object to the server
+--no-recurse-submodules                  -- disable recursive fetching of submodules
+--no-tags                     -n         -- disable automatic tag following
+--porcelain                              -- machine-readable output
+--prefetch                               -- modify the refspec to place all refs within refs/prefetch/
+--progress                               -- force progress reporting
+--prune                       -p         -- remove any remote tracking branches that no longer exist remotely
+--prune-tags                  -P         -- prune local tags no longer on remote and clobber changed tags
+--quiet                       -q         -- suppress all output
+--recurse-submodules                     -- specify when to fetch commits of submodules
+--recurse-submodules-default             -- provide internal temporary non-negative value for "--recurse-submodules"
+--refetch                                -- fetch all objects as a fresh clone would
+--refmap                                 -- specify refspec to map refs to remote tracking branches
+--server-option               -o         -- send specified string to the server when using protocol version 2
+--set-upstream                           -- set upstream for git pull/fetch
+--shallow-exclude                        -- deepen history of shallow clone by excluding ref
+--shallow-since                          -- deepen history of shallow repository based on time
+--show-forced-updates                    -- check for forced-updates on all updated branches
+--stdin                                  -- accept refspecs from stdin
+--submodule-prefix                       -- prepend <path> to paths printed in informative messages
+--tags                        -t         -- fetch remote tags
+--unshallow                              -- convert a shallow clone to a complete one
+--update-head-ok              -u         -- allow updates of current branch head
+--update-shallow                         -- accept refs that update .git/shallow
+--upload-pack                            -- specify path to git-upload-pack on remote side
+--verbose                     -v         -- output additional information
+--write-commit-graph                     -- write the commit-graph after fetching
+--write-fetch-head                       -- write fetched references to the FETCH_HEAD file
+
+# Pull
+
+--all                             -- fetch all remotes
+--allow-unrelated-histories       -- allow merging unrelated histories
+--append                      -a  -- append ref names and object names of fetched refs to "$GIT_DIR/FETCH_HEAD"
+--autostash                       -- automatically stash/stash pop before and after
+--cleanup                         -- specify how to strip spaces and #comments from message
+--commit                          -- perform the merge and commit the result
+--compact-summary                 -- show a summary of file creations, deletions and changes at the end
+--deepen                          -- deepen history of shallow clone
+--depth                           -- deepen the history of a shallow repository by the given number of commits
+--dry-run                         -- show what would be done, without making any changes
+--edit                            -- open an editor to change the commit message
+--ff                              -- do not generate a merge commit if the merge resolved as a fast-forward
+--ff-only                         -- refuse to merge unless HEAD is up to date or merge can be resolved as a fast-forward
+--force                       -f  -- force overwrite of local reference
+--gpg-sign                    -S  -- GPG-sign the commit
+--ipv4                        -4  -- use IPv4 addresses only
+--ipv6                        -6  -- use IPv6 addresses only
+--jobs                        -j  -- specify number of submodules fetched in parallel
+--keep                        -k  -- keep downloaded pack
+--log                             -- add entries from shortlog to merge commit message
+--negotiation-include             -- report given commit as "have" in negotiation
+--negotiation-restrict            -- only report refs reachable from specified object to the server
+--no-commit                       -- perform the merge but do not commit the result
+--no-edit                         -- don't open an editor to change the commit message
+--no-ff                           -- generate a merge commit even if the merge resolved as a fast-forward
+--no-gpg-sign                     -- don't GPG-sign the commit
+--no-log                          -- do not list one-line descriptions of the commits being merged in the log message
+--no-rebase                       -- do not perform a rebase after fetching
+--no-recurse-submodules           -- disable recursive fetching of submodules
+--no-squash                       -- do not prepare a squashed merge
+--no-stat                     -n  -- do not show diffstat at the end of the merge
+--no-tags                         -- disable automatic tag following
+--no-verify-signatures            -- do not verify the commits being merged
+--porcelain                       -- machine-readable output
+--progress                        -- force progress reporting
+--prune                       -p  -- remove any remote tracking branches that no longer exist remotely
+--quiet                       -q  -- suppress all output
+--rebase                      -r  -- perform a rebase after fetching
+--recurse-submodules              -- specify when to fetch commits of submodules
+--recurse-submodules-default      -- provide internal temporary non-negative value for "--recurse-submodules"
+--refmap                          -- specify refspec to map refs to remote tracking branches
+--server-option               -o  -- send specified string to the server when using protocol version 2
+--set-upstream                    -- set upstream for git pull/fetch
+--shallow-exclude                 -- deepen history of shallow clone by excluding ref
+--shallow-since                   -- deepen history of shallow repository based on time
+--show-forced-updates             -- check for forced-updates on all updated branches
+--signoff                         -- add Signed-off-by: trailer
+--squash                          -- prepare a squashed merge without committing
+--stat                            -- show a diffstat at the end of the merge
+--strategy                    -s  -- use given merge strategy
+--strategy-option             -X  -- pass merge-strategy-specific option to merge strategy
+--submodule-prefix                -- prepend <path> to paths printed in informative messages
+--tags                        -t  -- fetch remote tags
+--unshallow                       -- convert a shallow clone to a complete one
+--update-head-ok              -u  -- allow updates of current branch head
+--update-shallow                  -- accept refs that update .git/shallow
+--upload-pack                     -- specify path to git-upload-pack on remote side
+--verbose                     -v  -- output additional information
+--verify-signatures               -- verify the commits being merged or abort
+
+# Push
+
+--atomic                       -- request atomic transaction on remote side
+--branches             --all   -- push all branches
+--delete               -d      -- delete all listed refs from the remote repository
+--dry-run              -n      -- do everything except actually send the updates
+--follow-tags                  -- also push missing annotated tags reachable from the pushed refs
+--force                -f      -- allow refs that are not ancestors to be updated
+--force-if-includes            -- require remote updates to be integrated locally
+--force-with-lease             -- allow refs that are not ancestors to be updated if current ref matches expected value
+--ipv4                 -4      -- use IPv4 addresses only
+--ipv6                 -6      -- use IPv6 addresses only
+--mirror                       -- push all refs under refs/heads/ and refs/tags/ and delete non-existing refs
+--no-force-with-lease          -- cancel all previous force-with-lease specifications
+--no-signed                    -- don't GPG sign the push
+--no-thin                      -- do not try to minimize number of objects to be sent
+--no-verify                    -- bypass the pre-push hook
+--porcelain                    -- produce machine-readable output
+--progress                     -- output progress information
+--prune                        -- remove remote branches that do not have a local counterpart
+--push-option          -o      -- transmit string to server to pass to pre/post-receive hooks
+--quiet                -q      -- suppress all output
+--receive-pack         --exec  -- path to git-receive-pack on remote
+--recurse-submodules           -- submodule handling
+--repo                         -- default repository to use
+--set-upstream         -u      -- add upstream reference for each branch that is up to date or pushed
+--signed               --sign  -- GPG sign the push
+--tags                         -- all tags under refs/tags are pushed
+--thin                         -- try to minimize number of objects to be sent
+--verbose              -v      -- output additional information
+
+# Checkout
+# --------
+--                                        -- start file arguments
+--conflict                                -- same as --merge, using given merge style
+--detach                     -d           -- detach the HEAD at named commit
+--force                      -f           -- force branch switch/ignore unmerged entries
+--ignore-other-worktrees                  -- don't check if another worktree is using this branch
+--ignore-skip-worktree-bits               -- don't limit pathspecs to sparse entries only
+--inter-hunk-context                      -- combine patch hunks closer than specified number of lines
+--merge                      -m           -- 3way merge current branch, working tree and new branch
+--no-auto-advance                         -- don't advance to next file when selecting hunks interactively
+--no-guess                                -- don't second guess 'git checkout <no-such-branch>'
+--no-overlay                              -- remove files from index or working tree that are not in the tree-ish
+--no-overwrite-ignore                     -- don't update ignored files
+--no-progress                --quiet  -q  -- suppress progress reporting
+--no-track                                -- override the branch.autoSetupMerge configuration variable
+--orphan                                  -- create a new orphan branch based at given commit
+--ours                       -2           -- check out stage #2 for unmerged paths
+--patch                      -p           -- interactively select hunks in diff between given tree-ish and working tree
+--pathspec-file-nul                       -- pathspec elements are separated with NUL character
+--pathspec-from-file                      -- read pathspec fr--atomic                       -- request atomic transaction on remote side
+--branches             --all   -- push all branches
+--delete               -d      -- delete all listed refs from the remote repository
+--dry-run              -n      -- do everything except actually send the updates
+--follow-tagsom file
+--progress                                -- force progress reporting
+--recurse-submodules                      -- control recursive updating of submodules
+--theirs                     -3           -- check out stage #3 for unmerged paths
+--track                      -t           -- set upstream info for new branch
+--unified                    -U           -- generate diff with given lines of context
+-B                                        -- create or update branch based at given commit
+-b                                        -- create a new branch based at given commit
+-l                                        -- create reflog for new branch

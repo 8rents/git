@@ -17,9 +17,21 @@
   
   defaultBranch = blank
   # Set the default branch name 
-  
+
+  # The template directory is not a template for the working tree that will be created but instead the .git folder inside the project. This is useful for hooks, messages, etc...
   # templateDir = ~/dotfiles/git/config.d/repos/default
-  # Path to directory for git tempalates
+    # Path to directory for git tempalates
+
+
+[commit]
+# Commmit settings 
+
+  # Commit Message (Default, Conventional, Human Readable)
+  # Conventional (Better for automation & pipelines)
+  template = ~/dotfiles/git/config.d/messages/commit/conventional
+  
+  # Human Readable (Simply easier to read)
+  # template = ~/dotfiles/git/config.d/messages/commit/human-readable
 
 
 [core]
@@ -52,6 +64,12 @@
   # input - macOS / Linux - No change on checkout; converts CRLF to LF on commit.
   # false - (Same-OS Teams) No conversion happens. Files are saved exactly as they are.
 
+
+[submodule]
+# Submodule Settings
+  recurse = true
+  # recurse through submodules
+  
 [fetch]
 # Fetch settings
 
@@ -67,11 +85,6 @@
   # whether or not to assume --set-upstream on default push when no upstream tracking
   autoSetupRemote = true
   
-  # ensure all submodule commits are available on a remote-tracking branch
-  # recurseSubmodules = true  
- 
-  # whether or not to GPG-sign pushes
-  # gpgSign = true	
 
 
 [filter "lfs"]
@@ -124,33 +137,15 @@
   # zdiff3 is part of `diffutils` package
   # merge (default merge tool)
   
-[credential "https://github.com"]
-  khelper = !/data/data/com.termux/files/usr/bin/gh auth git-credensinglekey
-  helper = !/data/data/com.termux/files/usr/bin/gh auth git-credential
-  # whether or not to accept one-letter input withouttia
-	
-[credential "https://gist.github.com"]
-	helper = !/data/data/com.termux/files/usr/bin/gh auth git-credential
-
-
-[commit]
-# Chose the style of commit template 
-
-  # Conventional (Better for automation & pipelines)
-  template = ~/dotfiles/git/config.d/messages/commit/conventional
-
-  # Human Readable (Simply easier to read)
-  # template = ~/dotfiles/git/config.d/messages/commit/human-readable
-
 [include]
 # External files to include into this .config file
   # 8rents@gmail.com user
   path = config.d/users/8rents.gitconfig
+
   # Custom color options
   path = config.d/color/auto.gitconfig
 
   # Custom abbriviated git commands aliases
-  # ex. commit --all = ca
   path = config.d/aliases/abbr.gitconfig
   path = config.d/aliases/macros.gitconfig
  

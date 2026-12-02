@@ -80,7 +80,6 @@
  
   # Always --recurse-sunmodules on clone
   cl = clone --recurse-submodules
-  clone = clone --recurse-submodules
   
   # Shallow history clone
   cld = clone --recurse-submodules --depth

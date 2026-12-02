@@ -124,7 +124,7 @@
   caam = commit -am
 
   # Commit with Empty Message
-  cem = commit --allow-empty
+  # cem = commit --allow-empty
 
   # Amend last commit (fix typo or something)
   cam = commit --amend
@@ -133,10 +133,10 @@
   caaam = commit -a --amend
  
   # Commit AMend Empty Message
-  camem = commit --allow-empty --amend
+  # camem = commit --allow-empty --amend
  
-  # Commit Add All AMend Empty Message
-  caaamem = commit -a --allow-empty --amend
+  # Commit Add All Amend Empty Message
+  # caaamem = commit -a --allow-empty --amend
  
   # Push
   # ----
