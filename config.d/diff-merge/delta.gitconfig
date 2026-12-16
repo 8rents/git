@@ -1,0 +1,35 @@
+
+[core]
+  # pager - Command line pager for git
+  pager = delta 
+  # less, most, delta
+
+
+# Delta Configuration
+[interactive]
+  diffFilter = delta --color-only
+  # Markup diffs for human consumption
+	
+  
+[delta]
+# Delta Settings
+  navigate = true 
+  # use n and N to move between diff sections
+
+  dark = true     
+  # or light = true, or omit for auto-detection
+     
+  side-by-side = true
+  # Show merge / diff windows side by side
+
+  syntax-theme = Catppuccin Mocha
+  # syntax theme choose theme by running
+  # delta --show-syntax-themes --dark
+  line-numbers = true
+  # Show line numbers
+    
+[merge]
+# Merge Settings
+  conflictStyle = zdiff3
+  # zdiff3 is part of `diffutils` package
+  # merge (default merge tool)

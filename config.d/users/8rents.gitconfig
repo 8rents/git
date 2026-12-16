@@ -1,34 +1,6 @@
 # Brenton Holiday's / 8rents config.user
 # ======================================
 
-[user]
-# Set global git users credentials
-
-  # Name of User
-  name = Brenton Holiday
-       # My real name
-
-  # Users email address
-  email = 8rents@gmail.com
-        # Email used on GitHub
-
-  # Display username
-  username = 8rents
-           # Username on GitHub
-           
-  # default GPG key to use when creating signed tags
-  signingkey = ~/.ssh/8rents@git-signing.pub
-             # Key file Absolute Path 
-    
-  # Avoid Guessing defaults for user.name & user.email
-  useConfigOnly = true
-                # true or false
-[github]
-# GitHub Settings
-
-  # Username on GitHub
-  user = 8rents
-  # token = token
 
 [credential "https://github.com"]
   khelper = !/data/data/com.termux/files/usr/bin/gh auth git-credensinglekey
@@ -36,7 +8,38 @@
   # whether or not to accept one-letter input
 	
 [credential "https://gist.github.com"]
-	helper = !/data/data/com.termux/files/usr/bin/gh auth git-credential
+  helper = !/data/data/com.termux/files/usr/bin/gh auth git-credential
+
+
+[github]
+# GitHub Settings
+
+  # Username on GitHub
+  user = 8rents
+  # token = token
+
+
+[user]
+# Set global git users credentials
+
+  # Name of User
+  name = Brenton Holiday
+
+  # Users email address
+  email = 8rents@gmail.com
+
+  # Display username
+  username = 8rents
+           
+  # default GPG key to use when creating signed tags (Absolute Path)
+  signingkey = ~/.ssh/8rents@git-signing.pub
+    
+  # Avoid Guessing defaults for user.name & user.email
+  useConfigOnly = true
+
+
+# Signing Commits
+# ----------------------------------------
 
 [gpg]
 # GPG settings to use in git
@@ -61,11 +64,11 @@
 
   # Sign tags with a GPG key
   gpgsign = true
-          # true or false
+    # true or false
+
 [push]
 # Push Settings
 
-  # whether or not to GPG-sign pushes
+  # whether or not to GPG-sign pushes (GitHub doesn't accept signed pushes)
   gpgSign = false
-          # true or false
-          # GitHub doesn't accept signed pushes
+    # true or false

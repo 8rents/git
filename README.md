@@ -6,17 +6,24 @@
 
 ## Required Installs
 
-- git (obviously)
-- gh - GitHub CLI tool, used for signing into GitHub
-- git-delta - delta is used as pager and merge tool
-- diffutils - diff3 is the set difftool, which comes in this package
-- most - system pager, especially for colored man docs
-- nano - text editor for writing commit messages. Maybe more...
-- gnupg - Creating a signing PGP key to sign commits with
+- `git` (obviously)
+- `gh` - GitHub CLI tool, used for signing into GitHub
+- `git-delta` - diff / merge tool
+- `diffutils` - diff3 is the set difftool, which comes in this package
+- `most` - system pager, especially for colored man docs
+- `nano` - text editor for writing commit messages. Maybe more...
+- `gnupg` - Creating a signing PGP key to sign commits with
 
 ```bash
 apt update && apt install -y git gh diffutils git-delta most nano gnupg
 ```
+
+or just run the installer...
+
+```
+./bin/install.sh
+```
+
 
 ## How to use these files
 
@@ -30,9 +37,9 @@ git clone -b android https://github.com/8rents/git $XDG_CONFIG_HOME/git
 
 There are a few different files that are at play here.
 
-- `config` - The main configuration file. This file is loaded first 
-- `ignore` - The user level global ignore file
-- `aliases` - A file of aliases to make using git on the CLI easier.
+- `main.gitconfig` - The main configuration file. This file is loaded first
+- `config.d` - Confoguration directory. 
+- `config.d/excludes.gitignore` - The user level global ignore file
 
 ## Customizing Delta
 

@@ -1,6 +1,6 @@
-Git Config Fully Annotated
+# Git Config Fully Annotated
 # =================================
-
+[aliases]
 # init
 # ----
 # Create a new repository
