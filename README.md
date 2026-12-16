@@ -35,13 +35,35 @@ git clone -b android https://github.com/8rents/git $XDG_CONFIG_HOME/git
 
 ## Included Files
 
-There are a few different files that are at play here.
 
-- `main.gitconfig` - The main configuration file. This file is loaded first
-- `config.d` - Confoguration directory. 
-- `config.d/excludes.gitignore` - The user level global ignore file
+The `config` file is the main config. Inside it it called several different configs inside the `config.d` folder. 
 
-## Customizing Delta
+```
+config
+config.d
+├── aliases
+│   ├── abbr.annotated.gitconfig
+│   ├── abbr.dev.gitconfig
+│   ├── abbr.gitconfig
+│   └── macros.gitconfig
+├── colors
+│   └── auto.gitconfig
+├── diff-merge
+│   └── delta.gitconfig
+├── excludes.gitignore
+├── messages
+│   └── commit
+│       ├── conventional
+│       └── human-readable
+├── pagers
+│   └── delta.gitconfig
+├── templates
+└── users
+    └─ 8rents.gitconfig
+```
+
+> The idea here is to make it easy to swap out configs, experiment or have multiple users in the same config with different presets.
+
 
 ### Picking a theme
 
