@@ -74,7 +74,7 @@
 
   # Commit Message (Default, Conventional, Human Readable)
   # Conventional (Better for automation & pipelines)
-  template = ~/dotfiles/git/config.d/messages/commit/conventional
+  template = ~/.config/git/config.d/messages/commit/conventional
   
   # Human Readable (Simply easier to read)
   # template = ~/dotfiles/git/config.d/messages/commit/human-readable
